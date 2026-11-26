@@ -1,0 +1,7 @@
+{
+  "name": "Banking System (Java 21)",
+  "image": "mcr.microsoft.com/devcontainers/java:21",
+  "customizations": {
+    "vscode": { "extensions": ["vscjava.vscode-java-pack"] }
+  }
+}
