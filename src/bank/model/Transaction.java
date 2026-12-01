@@ -1,4 +1,4 @@
-package bank;
+package bank.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -7,13 +7,19 @@ import java.time.LocalDateTime;
 public class Transaction {
     public enum Type { DEPOSIT, WITHDRAWAL, INTEREST }
 
-    private final LocalDateTime timestamp = LocalDateTime.now();
+    private final LocalDateTime timestamp;
     private final Type type;
     private final BigDecimal amount;
     private final BigDecimal balanceAfter;
     private final String note;
 
     public Transaction(Type type, BigDecimal amount, BigDecimal balanceAfter, String note) {
+        this(LocalDateTime.now(), type, amount, balanceAfter, note);
+    }
+
+    /** Rebuilds a stored transaction (used by the persistence layer). */
+    public Transaction(LocalDateTime timestamp, Type type, BigDecimal amount, BigDecimal balanceAfter, String note) {
+        this.timestamp = timestamp;
         this.type = type;
         this.amount = amount;
         this.balanceAfter = balanceAfter;

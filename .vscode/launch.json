@@ -1,0 +1,25 @@
+{
+    // Press F5 (or the Run button) and pick one of these. Change the JavaFX path in vmArgs if yours is elsewhere.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Banking App",
+            "request": "launch",
+            "mainClass": "bank.BankingApp",
+            "projectName": "banking-system",
+            "vmArgs": "--module-path C:/Users/guestt/Documents/javafx-sdk-26.0.1/lib --add-modules javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "Test: GUI end to end",
+            "request": "launch",
+            "mainClass": "bank.integration.gui.GuiIntegrationTest",
+            "vmArgs": "-Dgui.screenshots=docs/screenshots --module-path C:/Users/guestt/Documents/javafx-sdk-26.0.1/lib --add-modules javafx.controls,javafx.fxml"
+        },
+        { "type": "java", "name": "Test: model", "request": "launch", "mainClass": "bank.model.BankingTests" },
+        { "type": "java", "name": "Test: database (DAO)", "request": "launch", "mainClass": "bank.persistence.DaoTests" },
+        { "type": "java", "name": "Test: controllers", "request": "launch", "mainClass": "bank.controller.ControllerTests" },
+        { "type": "java", "name": "Test: integration", "request": "launch", "mainClass": "bank.integration.IntegrationTests" }
+    ]
+}

@@ -1,6 +1,7 @@
-package bank;
+package bank.model;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /** Earns 0.05% monthly interest. Deposits only: it does NOT implement Withdrawable. */
 public class SavingsAccount extends Account implements InterestBearing {
@@ -8,6 +9,16 @@ public class SavingsAccount extends Account implements InterestBearing {
 
     public SavingsAccount(String accountNumber, String branch, Customer owner, BigDecimal initialDeposit) {
         super(accountNumber, branch, owner, initialDeposit);
+    }
+
+    private SavingsAccount(String number, String branch, Customer owner, BigDecimal balance, List<Transaction> history) {
+        super(number, branch, owner, balance, history);
+    }
+
+    /** Rebuilds a stored savings account (used by the persistence layer). */
+    public static SavingsAccount restore(String number, String branch, Customer owner,
+                                         BigDecimal balance, List<Transaction> history) {
+        return new SavingsAccount(number, branch, owner, balance, history);
     }
 
     @Override public String getAccountType() { return "Savings"; }

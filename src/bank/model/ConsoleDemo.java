@@ -1,7 +1,7 @@
-package bank;
+package bank.model;
 
 /** Console demo of the core model (no GUI or database yet). */
-public class Main {
+public class ConsoleDemo {
     public static void main(String[] args) {
         Bank bank = new Bank("Demo Bank");
 

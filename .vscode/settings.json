@@ -1,0 +1,7 @@
+{
+    // Lets VS Code see the H2 database jar and your JavaFX jars (change the JavaFX path if yours is elsewhere).
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "C:/Users/guestt/Documents/javafx-sdk-26.0.1/lib/*.jar"
+    ]
+}

@@ -1,0 +1,11 @@
+/* Shared look for all screens. Edit colours and sizes here; Scene Builder picks this file up too. */
+.page            { -fx-background-color: #f3f4f6; }
+.card            { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 16; }
+.title           { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f; }
+.heading         { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f; }
+.muted           { -fx-text-fill: #6b7280; }
+.muted-small     { -fx-text-fill: #6b7280; -fx-font-size: 11px; }
+.primary-button  { -fx-background-color: #1f6feb; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; }
+.secondary-button{ -fx-background-color: #e5e7eb; -fx-text-fill: #111827; -fx-background-radius: 6; }
+.error           { -fx-text-fill: #b91c1c; -fx-font-weight: bold; }
+.success         { -fx-text-fill: #15803d; -fx-font-weight: bold; }

@@ -1,4 +1,4 @@
-package bank;
+package bank.model;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -27,6 +27,23 @@ public abstract class Account {
         if (initialDeposit.signum() > 0) {
             credit(Transaction.Type.DEPOSIT, Money.round(initialDeposit), "Initial deposit");
         }
+    }
+
+    /** Rebuilds a stored account with its saved balance and history (used by the persistence layer). */
+    protected Account(String accountNumber, String branch, Customer owner,
+                      BigDecimal balance, List<Transaction> history) {
+        if (owner == null) {
+            throw new IllegalArgumentException("An account must be held by a customer.");
+        }
+        if (balance == null || balance.signum() < 0) {
+            throw new IllegalArgumentException("Stored balance cannot be negative.");
+        }
+        this.accountNumber = accountNumber;
+        this.branch = branch;
+        this.owner = owner;
+        this.balance = Money.round(balance);
+        this.transactions.addAll(history);
+        owner.addAccount(this);
     }
 
     /** Abstract: each account type names itself (overridden in every subclass). */

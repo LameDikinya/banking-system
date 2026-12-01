@@ -1,8 +1,8 @@
-package bank;
+package bank.model;
 
 import java.math.BigDecimal;
 
-/** Plain-Java tests (no libraries needed). Run: java -cp out bank.BankingTests */
+/** Plain-Java tests (no libraries needed). Run: java -cp out bank.model.BankingTests */
 public class BankingTests {
     private static int passed = 0;
     private static int failed = 0;
@@ -54,6 +54,26 @@ public class BankingTests {
         // Audit trail
         check("every balance change is recorded", () -> inv.getTransactions().size() == 2
                 && inv.getTransactions().get(1).getType() == Transaction.Type.INTEREST);
+
+        // Numbers are not wasted by refused attempts
+        Bank numbering = new Bank("N");
+        Customer nc = numbering.registerCustomer("A", "B", "C");
+        try { numbering.openInvestmentAccount(nc, "B", Money.of("10")); } catch (IllegalArgumentException ignored) { }
+        try { numbering.registerCustomer("", "B", "C"); } catch (IllegalArgumentException ignored) { }
+        check("refused attempts do not use up account or customer numbers", () ->
+                numbering.openSavingsAccount(nc, "B", Money.of("1")).getAccountNumber().equals("ACC001001")
+                        && numbering.registerCustomer("D", "E", "F").getCustomerId().equals("CUST0002"));
+
+        // Authentication
+        AuthService auth = new AuthService();
+        auth.registerUser("sam", "secret1", Role.CUSTOMER, c);
+        check("correct login works", () -> auth.authenticate("sam", "secret1").isPresent());
+        check("username is case-insensitive", () -> auth.authenticate("SAM", "secret1").isPresent());
+        check("wrong password fails", () -> auth.authenticate("sam", "nope").isEmpty());
+        check("unknown user fails", () -> auth.authenticate("ghost", "secret1").isEmpty());
+        expectThrows("duplicate username", () -> auth.registerUser("Sam", "secret2", Role.CUSTOMER, c));
+        expectThrows("short password", () -> auth.registerUser("kim", "123", Role.CUSTOMER, c));
+        expectThrows("customer login without customer", () -> auth.registerUser("lee", "secret1", Role.CUSTOMER, null));
 
         System.out.println("\n" + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);

@@ -1,4 +1,6 @@
 out/
+bin/
 *.class
-.vscode/
 .idea/
+data/
+sources.txt

@@ -1,4 +1,4 @@
-package bank;
+package bank.model;
 
 /** Employer details, required before a Cheque account can be opened. */
 public class Employer {
